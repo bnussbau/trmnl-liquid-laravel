@@ -1,0 +1,81 @@
+{
+    "name": "bnussbau/trmnl-liquid-laravel",
+    "description": "TRMNL specific Liquid filters for Laravel",
+    "keywords": [
+        "bnussbau",
+        "laravel",
+        "liquid",
+        "trmnl"
+    ],
+    "homepage": "https://github.com/bnussbau/trmnl-liquid-laravel",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "bnussbau",
+            "email": "bnussbau@users.noreply.github.com",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "bacon/bacon-qr-code": "^3.1",
+        "illuminate/contracts": "^12.0||^13.0",
+        "illuminate/support": "^12.0||^13.0",
+        "keepsuit/laravel-liquid": "^0.7.0",
+        "league/commonmark": "^2.10.8",
+        "nesbot/carbon": "^3.11",
+        "spatie/laravel-package-tools": "^1.16"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.14",
+        "nunomaduro/collision": "^8.8",
+        "orchestra/testbench": "^10.0.0||^11.0.0",
+        "pestphp/pest": "^4.0",
+        "pestphp/pest-plugin-arch": "^4.0",
+        "pestphp/pest-plugin-laravel": "^4.0",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "rector/rector": "^2.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "Bnussbau\\TrmnlLiquid\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Bnussbau\\TrmnlLiquid\\Tests\\": "tests/",
+            "Workbench\\App\\": "workbench/app/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": "@composer run prepare",
+        "prepare": "@php vendor/bin/testbench package:discover --ansi",
+        "analyse": "vendor/bin/phpstan analyse",
+        "test": "vendor/bin/pest",
+        "test-coverage": "vendor/bin/pest --coverage --min=95",
+        "format": "vendor/bin/pint",
+        "rector": "vendor/bin/rector"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "phpstan/extension-installer": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Bnussbau\\TrmnlLiquid\\TrmnlLiquidServiceProvider"
+            ],
+            "aliases": {
+                "TrmnlLiquid": "Bnussbau\\TrmnlLiquid\\Facades\\TrmnlLiquid"
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
