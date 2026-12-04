@@ -13,7 +13,7 @@ class TrmnlEnvironment extends Environment
 {
     public function newParseContext(): ParseContext
     {
-        TrmnlConditionOperators::register(); 
+        TrmnlConditionOperators::register();
 
         return new TrmnlParseContext(environment: $this);
     }
